@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101411">
+  <title>AFK Station</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><div class="logo">A</div><div><b>AFK Station</b><small>MINECRAFT CONTROL PANEL</small></div></div>
+      <span class="version">JAVA 26.2</span>
+    </header>
+
+    <section id="login" class="panel login">
+      <h1>Вход в панель</h1>
+      <p>Панель защищена паролем администратора.</p>
+      <form id="loginForm">
+        <label>Пароль панели<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">Войти</button>
+        <div id="loginError" class="error"></div>
+      </form>
+    </section>
+
+    <div id="app" hidden>
+      <section class="hero panel">
+        <div><span class="eyebrow">СОСТОЯНИЕ ПОДКЛЮЧЕНИЯ</span><h1 id="stateText">Отключён</h1><p id="stateSub">Бот пока не подключён к серверу</p></div>
+        <div id="statusDot" class="status-dot"></div>
+      </section>
+
+      <div class="grid">
+        <section class="panel">
+          <div class="section-title"><h2>Подключение</h2><span class="tag">PROTOCOL 776</span></div>
+          <form id="connectForm">
+            <label>Адрес сервера<input id="host" placeholder="play.example.net" required maxlength="253"></label>
+            <div class="two">
+              <label>Порт<input id="port" type="number" value="25565" min="1" max="65535" required></label>
+              <label>Ник бота<input id="username" placeholder="AFK_Bot" maxlength="16" required></label>
+            </div>
+            <label>Авторизация
+              <select id="auth"><option value="offline">Offline (для серверов без Microsoft-входа)</option><option value="microsoft">Microsoft (лицензионный аккаунт)</option></select>
+            </label>
+            <p class="hint">Для Microsoft-режима вход может потребовать подтверждения в консоли хостинга. Пароль Microsoft здесь не вводится.</p>
+            <button class="primary" type="submit" id="connectBtn">Подключить бота</button>
+            <button class="secondary" type="button" id="disconnectBtn">Остановить бота</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="section-title"><h2>Мониторинг</h2><span class="live">● LIVE</span></div>
+          <div class="stats">
+            <div class="stat"><small>Время онлайн</small><b id="uptime">00:00:00</b></div>
+            <div class="stat"><small>Переподключения</small><b id="retries">0</b></div>
+            <div class="stat"><small>Версия</small><b>26.2 Java</b></div>
+            <div class="stat"><small>Последняя ошибка</small><b id="lastError" class="small-value">Нет</b></div>
+          </div>
+          <div class="note"><b>AFK режим</b><p>Бот остаётся неподвижным. Mineflayer самостоятельно обрабатывает сетевые keep-alive пакеты Minecraft.</p></div>
+        </section>
+      </div>
+
+      <section class="panel logs-panel">
+        <div class="section-title"><div><h2>Журнал событий</h2><p class="muted">Подключения, отключения и ошибки</p></div><div class="log-actions"><button id="copyLogs" class="mini">Копировать</button><button id="clearLogs" class="mini">Очистить</button></div></div>
+        <div id="logs" class="logs"><div class="empty">События появятся здесь</div></div>
+      </section>
+      <footer>AFK Station · Панель управления не должна быть открыта для работы бота</footer>
+    </div>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

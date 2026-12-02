@@ -1,0 +1,17 @@
+{
+  "name": "afk-station",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web control panel for a Minecraft Java 26.2 AFK bot",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mineflayer": "https://github.com/Complexity-ML/mineflayer-26.2/releases/download/complexity-26.2.3/mineflayer-complexity-26.2.3.tgz",
+    "socket.io": "^4.8.1"
+  }
+}
